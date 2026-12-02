@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Apna Home Care Kota Rajasthan. Home cleaning, painting, electrician, plumbing and maintenance services.">
+<title>Apna Home Care | Kota</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f8fc;color:#172b45}
+header{background:#073b66;color:white;padding:24px 16px;text-align:center}
+header h1{margin:0;font-size:30px}
+header p{margin:9px 0 0;color:#d6eaff}
+nav{background:#fff;padding:15px;text-align:center;position:sticky;top:0;box-shadow:0 2px 8px #ddd}
+nav a{color:#07518a;text-decoration:none;margin:0 9px;font-weight:bold}
+.hero{padding:65px 20px;text-align:center;background:linear-gradient(135deg,#07518a,#0b9b9b);color:white}
+.hero h2{font-size:34px;margin:0 0 15px}
+.hero p{font-size:17px;line-height:1.6}
+.btn{display:inline-block;background:#19a75b;color:white;padding:14px 22px;border-radius:9px;text-decoration:none;font-weight:bold;margin:8px}
+section{padding:38px 18px;max-width:1000px;margin:auto}
+h2{text-align:center;color:#07518a}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.service{background:white;padding:22px;border-radius:13px;text-align:center;box-shadow:0 3px 12px #dce5ef}
+.service .emoji{font-size:36px}
+.service h3{margin-bottom:8px;color:#07518a}
+.booking{background:white;padding:24px;border-radius:14px;max-width:550px;margin:auto;box-shadow:0 3px 12px #dce5ef}
+input,select,textarea{width:100%;padding:13px;margin:8px 0;border:1px solid #ccd7e2;border-radius:8px;font-size:16px}
+button{width:100%;padding:15px;background:#19a75b;color:white;border:0;border-radius:8px;font-size:17px;font-weight:bold}
+.contact{text-align:center;background:#e7f3fc;padding:30px;border-radius:14px}
+footer{background:#073b66;color:white;text-align:center;padding:22px}
+</style>
+</head>
+<body>
+<header>
+<h1>🏠 APNA HOME CARE</h1>
+<p>Cleaning & Maintenance Services</p>
+<p>Kota, Rajasthan</p>
+</header>
+
+<nav>
+<a href="#services">Services</a>
+<a href="#booking">Booking</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<div class="hero">
+<h2>Your Home, Our Responsibility!</h2>
+<p>Cleaning, Painting, Electrician, Plumbing aur Home Maintenance ki services ek hi jagah.</p>
+<a class="btn" href="#booking">Book a Service</a>
+<a class="btn" href="https://wa.me/919315741571">WhatsApp Now</a>
+</div>
+
+<section id="services">
+<h2>Our Services</h2>
+<div class="services">
+<div class="service"><div class="emoji">🧹</div><h3>Home Cleaning</h3><p>Ghar aur office ki safai.</p></div>
+<div class="service"><div class="emoji">🎨</div><h3>Painting</h3><p>House painting aur wall painting.</p></div>
+<div class="service"><div class="emoji">⚡</div><h3>Electrician</h3><p>Electrical repair aur fitting.</p></div>
+<div class="service"><div class="emoji">🔧</div><h3>Plumbing</h3><p>Pipe, tap aur bathroom repair.</p></div>
+<div class="service"><div class="emoji">🛋️</div><h3>Sofa & Carpet Cleaning</h3><p>Sofa aur carpet ki cleaning.</p></div>
+<div class="service"><div class="emoji">🏠</div><h3>Deep Cleaning</h3><p>Complete home deep cleaning.</p></div>
+<div class="service"><div class="emoji">🧰</div><h3>Home Maintenance</h3><p>Ghar ke maintenance ke kaam.</p></div>
+</div>
+</section>
+
+<section id="booking">
+<h2>Book Your Service</h2>
+<div class="booking">
+<form id="bookingForm">
+<input id="customer" placeholder="Your Name" required>
+<input id="mobile" type="tel" placeholder="Your Mobile Number" required>
+<select id="service" required>
+<option value="">Select Service</option>
+<option>Home Cleaning</option>
+<option>Office Cleaning</option>
+<option>Painting</option>
+<option>Electrician</option>
+<option>Plumbing</option>
+<option>Sofa & Carpet Cleaning</option>
+<option>Deep Cleaning</option>
+<option>Home Maintenance</option>
+</select>
+<textarea id="address" placeholder="Your Address in Kota" required></textarea>
+<textarea id="details" placeholder="Work details (optional)"></textarea>
+<button type="submit">Send Booking on WhatsApp</button>
+</form>
+</div>
+</section>
+
+<section id="contact">
+<div class="contact">
+<h2>Contact Us</h2>
+<h3>Owner: Harshit Sharma</h3>
+<p>Kota, Rajasthan, India</p>
+<p>📞 9315741571</p>
+<p>📞 6375350479</p>
+<a class="btn" href="https://wa.me/919315741571">WhatsApp 1</a>
+<a class="btn" href="https://wa.me/916375350479">WhatsApp 2</a>
+</div>
+</section>
+
+<footer>
+<p>© 2026 Apna Home Care</p>
+<p>Cleaning & Maintenance Services | Kota</p>
+</footer>
+
+<script>
+document.getElementById("bookingForm").addEventListener("submit",function(e){
+e.preventDefault();
+let msg="APNA HOME CARE - New Booking%0A"+
+"Name: "+encodeURIComponent(document.getElementById("customer").value)+"%0A"+
+"Mobile: "+encodeURIComponent(document.getElementById("mobile").value)+"%0A"+
+"Service: "+encodeURIComponent(document.getElementById("service").value)+"%0A"+
+"Address: "+encodeURIComponent(document.getElementById("address").value)+"%0A"+
+"Details: "+encodeURIComponent(document.getElementById("details").value);
+window.open("https://wa.me/919315741571?text="+msg,"_blank");
+});
+</script>
+</body>
+</html>
