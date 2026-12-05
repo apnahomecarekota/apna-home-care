@@ -41,11 +41,34 @@ footer{background:#061629;color:white;text-align:center;padding:33px 20px}footer
 @media(max-width:760px){.why-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.why-card{padding:16px 13px}.why-card h3{font-size:17px}.why-card p{font-size:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*{transition:none!important}}
 
+
+/* Welcome + language controls */
+.site-language{display:flex;align-items:center;gap:8px;color:#f5e7cb;font-size:12px;font-weight:800;white-space:nowrap}
+.site-language select{width:auto;min-width:145px;margin:0;padding:9px 30px 9px 10px;border:1px solid #b9955c;border-radius:6px;background:#102b49;color:#fff;font-size:12px}
+#google_translate_element{position:absolute!important;left:-9999px!important;top:-9999px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+.goog-te-banner-frame,.goog-te-gadget-icon,.goog-logo-link,.goog-te-gadget span{display:none!important}
+body{top:0!important}
+.welcome-overlay{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 50% 35%,rgba(215,173,99,.18),transparent 42%),rgba(4,16,30,.88);backdrop-filter:blur(8px);opacity:1;visibility:visible;transition:opacity .45s ease,visibility .45s ease}
+.welcome-overlay.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+.welcome-card{width:min(520px,100%);padding:clamp(28px,6vw,48px);text-align:center;color:#fff;border:1px solid rgba(240,215,165,.5);border-radius:18px;background:linear-gradient(145deg,#123452,#071b32 72%);box-shadow:0 28px 90px #0008;transform:translateY(0);animation:welcomeRise .7s cubic-bezier(.2,.8,.2,1) both}
+.welcome-mark{width:68px;height:68px;margin:0 auto 18px;display:grid;place-items:center;border:1px solid #d7ad63;border-radius:21px;color:#f0d7a5;font: bold 30px Georgia,serif;background:#ffffff0b}
+.welcome-card .welcome-kicker{color:#f0d7a5;font-size:10px;font-weight:900;letter-spacing:3px;text-transform:uppercase}
+.welcome-card h2{margin:10px 0 12px;font:500 clamp(29px,6vw,42px)/1.12 Georgia,serif;color:#fff}
+.welcome-card h2 span{color:#f0d7a5;font-style:italic}
+.welcome-card p{max-width:390px;margin:0 auto 24px;color:#d7e1eb;font-size:14px}
+.welcome-card .btn{min-width:190px}
+.welcome-note{display:block;margin-top:16px;color:#9fb0c2;font-size:10px;letter-spacing:.5px}
+@keyframes welcomeRise{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:760px){header{flex-wrap:wrap}.site-language{width:100%;justify-content:flex-end}.site-language select{min-width:170px}}
+@media(prefers-reduced-motion:reduce){.welcome-card{animation:none}.welcome-overlay{transition:none}}
+
 </style>
 </head>
-<body>
+<body id="top">
 <div id="scrollProgress" aria-hidden="true"></div>
-<header><div class="brand"><div class="brand-mark">AH</div><div><h1>APNA HOME CARE</h1><p>Cleaning &amp; Maintenance Services · Kota</p></div></div><span class="badge24">● 24×7 SERVICE ENQUIRY</span></header>
+<header><div class="brand"><div class="brand-mark">AH</div><div><h1>APNA HOME CARE</h1><p>Cleaning &amp; Maintenance Services · Kota</p></div></div><div class="site-language"><label for="siteLanguage" style="color:#f0d7a5;margin:0">🌐 LANGUAGE</label><select id="siteLanguage" aria-label="Choose website language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="as">অসমীয়া</option><option value="bn">বাংলা</option><option value="brx">बड़ो</option><option value="doi">डोगरी</option><option value="gu">ગુજરાતી</option><option value="kn">ಕನ್ನಡ</option><option value="ks">कॉशुर</option><option value="kok">कोंकणी</option><option value="mai">मैथिली</option><option value="ml">മലയാളം</option><option value="mni">মৈতৈলোন্</option><option value="mr">मराठी</option><option value="ne">नेपाली</option><option value="or">ଓଡ଼ିଆ</option><option value="pa">ਪੰਜਾਬੀ</option><option value="sa">संस्कृतम्</option><option value="sat">संताली</option><option value="sd">سنڌي</option><option value="ta">தமிழ்</option><option value="te">తెలుగు</option><option value="ur">اردو</option><option value="en">Other / English</option></select></div><span class="badge24">● 24×7 SERVICE ENQUIRY</span></header>
+<div id="google_translate_element" aria-hidden="true"></div>
+<div class="welcome-overlay" id="welcomeOverlay" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle"><div class="welcome-card"><div class="welcome-mark">AH</div><span class="welcome-kicker">A warm welcome · Kota</span><h2 id="welcomeTitle">Welcome to <span>APNA HOME CARE</span></h2><p>Your home deserves thoughtful care. Tell us what you need — we’ll help you take the next step with ease.</p><button class="btn" id="welcomeEnter" type="button">Explore Our Services ↗</button><span class="welcome-note">CLEANING · PAINTING · REPAIRS · HOME CARE</span></div></div>
 <nav aria-label="Main navigation">
 <a href="#why-us">Why Us</a><a href="#services">Services</a><a href="#booking">Book Now</a><a href="#ai">AI Assistant</a><a href="#calculator">Price</a><a href="#gallery">Our Work</a><a href="#reviews">Reviews</a><a href="#areas">Areas</a><a href="#more">More</a><a href="#contact">Contact</a>
 </nav>
@@ -97,7 +120,7 @@ footer{background:#061629;color:white;text-align:center;padding:33px 20px}footer
 <div class="feature-card"><div class="emoji">🎁</div><h3>Refer & Earn</h3><p>Share APNA HOME CARE with friends. Referral rewards, if any, are confirmed by the business.</p><button class="btn dark" id="referBtn" type="button">Share Business</button></div>
 <div class="feature-card"><div class="emoji">🏢</div><h3>Corporate & Society Booking</h3><p>For offices, apartments, societies and bulk maintenance requirements.</p><a class="btn dark" href="#booking" data-pick="Office Cleaning">Enquire Now</a></div>
 <div class="feature-card"><div class="emoji">📲</div><h3>Install Website App</h3><p>Add this website to your phone home screen from your browser menu.</p><button class="btn dark" id="installHint" type="button">How to Install</button></div>
-<div class="feature-card"><div class="emoji">🌐</div><h3>Hindi / English</h3><p>Quick language helper for common service prompts.</p><button class="btn dark" id="languageBtn" type="button">हिंदी / English</button></div>
+<div class="feature-card"><div class="emoji">🌐</div><h3>Choose Your Language</h3><p>Use the language selector at the top to translate the website into an Indian language you prefer.</p><a class="btn dark" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Change Language ↑</a></div>
 <div class="feature-card"><div class="emoji">📊</div><h3>Admin Dashboard Preview</h3><p>Preview the future business control panel. Live records and secure staff access need backend setup.</p><button class="btn dark" id="openAdminDashboard" type="button">View Dashboard</button></div>
 </div>
 <div class="panel hidden" id="passportPanel" style="margin-top:20px"><h3>My Home Care Passport</h3><p class="hint">Local personal notes only — not synced to the business.</p><input id="passportAddress" placeholder="Home area / short address"><input id="passportNote" placeholder="Last service / maintenance note"><button class="wide" id="savePassport" type="button">Save on This Device</button><p id="passportSaved" class="hint"></p></div>
@@ -210,7 +233,48 @@ function updateChecklistProgress(){const el=$('checklistProgress');if(!el)return
 renderChecklist();
 $('referBtn').addEventListener('click',()=>{const text='Try APNA HOME CARE for cleaning and home maintenance services in Kota. Enquire on WhatsApp: https://wa.me/919315741571';if(navigator.share)navigator.share({title:'APNA HOME CARE',text});else{navigator.clipboard?.writeText(text).then(()=>alert('Referral message copied.')).catch(()=>prompt('Copy this message:',text));}});
 $('installHint').addEventListener('click',()=>alert('Android: Chrome menu (⋮) → Add to Home screen / Install app. This website can be added as a shortcut. Full offline PWA support can be added later.'));
-let hindi=false;$('languageBtn').addEventListener('click',()=>{hindi=!hindi;$('languageBtn').textContent=hindi?'English helper ✓':'हिंदी / English';$('chatLog').setAttribute('aria-label',hindi?'Hindi assistant conversation':'Assistant conversation');addBubble(hindi?'Hindi helper chalu hai. Aap apna sawal likhein ya microphone dabayein.':'English helper selected. Ask your question below.','bot');});
+// Welcome overlay: shown once per browser tab session; no booking data is collected here.
+(function(){
+  const overlay=$('welcomeOverlay'), enter=$('welcomeEnter');
+  const close=()=>{if(!overlay)return;overlay.classList.add('is-hidden');try{sessionStorage.setItem('ahc_welcome_seen','1')}catch(e){}};
+  try{if(sessionStorage.getItem('ahc_welcome_seen')==='1')overlay.classList.add('is-hidden')}catch(e){}
+  enter?.addEventListener('click',close);
+  overlay?.addEventListener('click',e=>{if(e.target===overlay)close()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay&&!overlay.classList.contains('is-hidden'))close()});
+})();
+
+// Whole-page translation uses Google's public Website Translate widget.
+// It requires an internet connection; English remains available if the service is blocked.
+const indianLanguages=['en','hi','as','bn','brx','doi','gu','kn','ks','kok','mai','ml','mni','mr','ne','or','pa','sa','sat','sd','ta','te','ur'];
+function googleTranslateElementInit(){
+  if(!window.google?.translate?.TranslateElement)return;
+  new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:indianLanguages.join(','),autoDisplay:false, multilanguagePage:true},'google_translate_element');
+  const saved=readStore('ahc_language','en');
+  const selector=$('siteLanguage'); if(selector)selector.value=indianLanguages.includes(saved)?saved:'en';
+  if(saved!=='en')setGoogleLanguage(saved,0);
+}
+function setGoogleLanguage(lang,attempt){
+  const combo=document.querySelector('.goog-te-combo');
+  if(combo){combo.value=(lang==='en'?'':lang);combo.dispatchEvent(new Event('change'));return;}
+  if(attempt<30)setTimeout(()=>setGoogleLanguage(lang,attempt+1),250);
+  else if(lang!=='en')alert('Language service is taking too long. Please check your internet connection and try again.');
+}
+$('siteLanguage')?.addEventListener('change',e=>{
+  const lang=e.target.value;
+  safeStore('ahc_language',lang);
+  if(lang==='en'){
+    // Reset Google Translate using the original language option.
+    setGoogleLanguage('en',0);
+    return;
+  }
+  setGoogleLanguage(lang,0);
+});
+(function loadTranslationService(){
+  if(document.getElementById('ahc-google-translate-script'))return;
+  const script=document.createElement('script');script.id='ahc-google-translate-script';script.src='https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';script.async=true;
+  script.onerror=()=>{const sel=$('siteLanguage');if(sel)sel.title='Translation service could not load. Check your internet connection.';};
+  document.head.appendChild(script);
+})();
 function renderLocalBookings(){const bookings=readStore('ahc_bookings',[]);$('localBookingCount').textContent=bookings.length;$('localReviewCount').textContent=getReviews().length;const wrap=$('localBookingsList');wrap.innerHTML='';if(!bookings.length){wrap.innerHTML='<p class=\"hint\">No booking forms saved on this device yet. New forms submitted in this same browser will appear here.</p>';return;}bookings.slice().reverse().forEach(b=>{const card=document.createElement('article');card.className='local-booking';const title=document.createElement('strong');title.textContent=(b.id||'Booking')+' · '+(b.name||'Customer');const meta=document.createElement('div');meta.className='booking-meta';meta.textContent=[b.service+' | '+b.date+' | '+b.time,'Mobile: '+b.mobile,'Address: '+b.address,'Details: '+(b.details||'—'),'Status: '+(b.status||'New enquiry')].join('\n');const controls=document.createElement('div');controls.className='local-booking-controls';const status=document.createElement('select');['New enquiry','Contacted','Confirmed','Completed','Cancelled'].forEach(v=>{const op=document.createElement('option');op.value=v;op.textContent=v;status.append(op)});status.value=b.status||'New enquiry';status.addEventListener('change',()=>{const arr=readStore('ahc_bookings',[]);const ix=arr.findIndex(x=>x.id===b.id);if(ix>-1){arr[ix].status=status.value;safeStore('ahc_bookings',arr);renderLocalBookings();}});const wa=document.createElement('a');wa.className='btn green';wa.target='_blank';wa.rel='noopener';wa.href='https://wa.me/'+WA+'?text='+encodeURIComponent('Hello '+b.name+', APNA HOME CARE ke aapke '+b.service+' enquiry ('+b.id+') ke sambandh mein contact kar rahe hain.');wa.textContent='WhatsApp customer';const del=document.createElement('button');del.type='button';del.textContent='Delete';del.addEventListener('click',()=>{if(!confirm('Delete this local record from this device?'))return;safeStore('ahc_bookings',readStore('ahc_bookings',[]).filter(x=>x.id!==b.id));renderLocalBookings();});controls.append(status,wa,del);card.append(title,meta,controls);wrap.append(card);});}
 $('adminPreviewBtn').addEventListener('click',renderLocalBookings);
 $('exportBookings').addEventListener('click',()=>{const rows=readStore('ahc_bookings',[]);if(!rows.length){alert('No local booking records to export.');return;}const cols=['id','createdAt','name','mobile','service','pkg','date','time','address','details','status'];const csv=[cols.join(','),...rows.map(r=>cols.map(k=>'"'+String(r[k]??'').replace(/"/g,'""')+'"').join(','))].join('\r\n');const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='apna-home-care-local-bookings.csv';a.click();URL.revokeObjectURL(url);});
