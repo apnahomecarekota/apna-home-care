@@ -92,8 +92,8 @@ footer{background:#061629;color:white;text-align:center;padding:33px 20px}footer
 <section id="nearby-areas"><div class="section-kicker">Beyond the city</div><h2 class="section-title">Nearby Towns – On Request</h2><p class="sub">Service may be arranged after location and team availability confirmation.</p><div class="area-grid" id="nearbyAreaGrid"></div></section>
 
 <section id="more"><div class="section-kicker">More from APNA HOME CARE</div><h2 class="section-title">Care Beyond Cleaning</h2><p class="sub">Helpful tools and service options. Local tools work in this browser. Shared business records and private staff access can be connected later.</p><div class="feature-grid">
-<div class="feature-card"><div class="emoji">🏠</div><h3>Home Care Passport</h3><p>Keep a simple service and maintenance note for your home on this device.</p><button class="btn dark" id="passportBtn" type="button">Open Passport</button></div>
-<div class="feature-card"><div class="emoji">🧾</div><h3>Maintenance Checklist</h3><p>Track routine home checks like taps, lights, filters and cleaning.</p><button class="btn dark" id="checklistBtn" type="button">Open Checklist</button></div>
+<div class="feature-card"><div class="emoji">🏠</div><h3>Home Care Passport</h3><p>Keep a simple service and maintenance note for your home on this device.</p><button class="btn dark" id="passportBtn" type="button" onclick="window.openAHCFeature('passport')">Open Passport</button></div>
+<div class="feature-card"><div class="emoji">🧾</div><h3>Maintenance Checklist</h3><p>Track routine home checks like taps, lights, filters and cleaning.</p><button class="btn dark" id="checklistBtn" type="button" onclick="window.openAHCFeature('checklist')">Open Checklist</button></div>
 <div class="feature-card"><div class="emoji">🎁</div><h3>Refer & Earn</h3><p>Share APNA HOME CARE with friends. Referral rewards, if any, are confirmed by the business.</p><button class="btn dark" id="referBtn" type="button">Share Business</button></div>
 <div class="feature-card"><div class="emoji">🏢</div><h3>Corporate & Society Booking</h3><p>For offices, apartments, societies and bulk maintenance requirements.</p><a class="btn dark" href="#booking" data-pick="Office Cleaning">Enquire Now</a></div>
 <div class="feature-card"><div class="emoji">📲</div><h3>Install Website App</h3><p>Add this website to your phone home screen from your browser menu.</p><button class="btn dark" id="installHint" type="button">How to Install</button></div>
@@ -184,13 +184,24 @@ const nearbyAreas=['Kaithoon','Sultanpur','Itawa','Sangod','Ramganj Mandi'];
 function makeAreaCards(list,target,isNearby=false){const grid=$(target);grid.innerHTML='';list.forEach((name,i)=>{const card=document.createElement('article');card.className='area-card';card.dataset.area=name.toLowerCase();card.style.setProperty('--area-photo',`url("${areaPhotos[i%areaPhotos.length]}")`);const content=document.createElement('div');content.className='area-content';const tag=document.createElement('span');tag.className='area-tag';tag.textContent=isNearby?'SERVICE ON REQUEST':'KOTA SERVICE AREA';const title=document.createElement('h3');title.textContent=name;const link=document.createElement('a');link.className='area-book';link.href='https://wa.me/'+WA+'?text='+encodeURIComponent('Hello APNA HOME CARE, mujhe '+name+' mein service chahiye. Please availability batayein.');link.target='_blank';link.rel='noopener';link.textContent='BOOK SERVICE ↗';content.append(tag,title,link);card.append(content);grid.append(card);});}
 makeAreaCards(kotaAreas,'kotaAreaGrid');makeAreaCards(nearbyAreas,'nearbyAreaGrid',true);
 $('areaSearch').addEventListener('input',()=>{const q=$('areaSearch').value.toLowerCase();document.querySelectorAll('#kotaAreaGrid .area-card').forEach(c=>c.style.display=c.dataset.area.includes(q)?'':'none');});
-function toggleFeaturePanel(panelId,buttonId){const panel=$(panelId),button=$(buttonId);const opening=panel.classList.contains('hidden');panel.classList.toggle('hidden',!opening);button.setAttribute('aria-expanded',String(opening));if(opening)panel.scrollIntoView({behavior:'smooth',block:'center'});}
+// Feature panels use a direct global click action so they still open reliably on mobile browsers.
+window.openAHCFeature=function(which){
+  const isPassport=which==='passport';
+  const panel=document.getElementById(isPassport?'passportPanel':'checklistPanel');
+  const button=document.getElementById(isPassport?'passportBtn':'checklistBtn');
+  if(!panel||!button){alert('Feature panel could not be found. Please refresh the page.');return;}
+  const opening=panel.hidden || panel.classList.contains('hidden') || getComputedStyle(panel).display==='none';
+  panel.classList.remove('hidden');
+  panel.hidden=!opening;
+  panel.style.display=opening?'block':'none';
+  button.setAttribute('aria-expanded',String(opening));
+  if(opening && isPassport){const saved=readStore('ahc_passport',{});$('passportAddress').value=saved.address||'';$('passportNote').value=saved.note||'';}
+  if(opening){setTimeout(()=>panel.scrollIntoView({behavior:'smooth',block:'center'}),50);}
+};
 $('passportBtn').setAttribute('aria-controls','passportPanel');$('passportBtn').setAttribute('aria-expanded','false');
-$('passportBtn').addEventListener('click',()=>{const saved=readStore('ahc_passport',{});$('passportAddress').value=saved.address||'';$('passportNote').value=saved.note||'';toggleFeaturePanel('passportPanel','passportBtn');});
 $('savePassport').addEventListener('click',()=>{const ok=safeStore('ahc_passport',{address:$('passportAddress').value.trim(),note:$('passportNote').value.trim(),updatedAt:new Date().toISOString()});$('passportSaved').textContent=ok?'✓ Saved on this device. You can reopen it anytime.':'Could not save: browser storage may be full or blocked.';});
 const tasks=['Check taps and visible pipe leaks','Check lights, switches and sockets','Clean kitchen exhaust / filters','Check bathroom ventilation','Check door locks and hinges','Review water tank / purifier service date','Schedule routine dusting and deep cleaning'];
 $('checklistBtn').setAttribute('aria-controls','checklistPanel');$('checklistBtn').setAttribute('aria-expanded','false');
-$('checklistBtn').addEventListener('click',()=>toggleFeaturePanel('checklistPanel','checklistBtn'));
 function renderChecklist(){const saved=readStore('ahc_checklist',[]),wrap=$('checklistItems');wrap.innerHTML='';tasks.forEach((t,i)=>{const label=document.createElement('label');label.style.display='flex';label.style.alignItems='center';label.style.gap='10px';label.style.padding='10px';label.style.borderBottom='1px solid #e4eaf0';const cb=document.createElement('input');cb.type='checkbox';cb.checked=!!saved[i];cb.style.width='20px';cb.style.margin='0';cb.addEventListener('change',()=>{const arr=readStore('ahc_checklist',[]);arr[i]=cb.checked;safeStore('ahc_checklist',arr);updateChecklistProgress();});label.append(cb,document.createTextNode(t));wrap.append(label);});
   const progress=document.createElement('p');progress.id='checklistProgress';progress.className='hint';wrap.append(progress);updateChecklistProgress();
   const reset=document.createElement('button');reset.type='button';reset.className='btn dark';reset.textContent='Reset Checklist';reset.addEventListener('click',()=>{if(confirm('Reset all checklist ticks on this device?')){safeStore('ahc_checklist',[]);renderChecklist();}});wrap.append(reset);
