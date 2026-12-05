@@ -16,229 +16,112 @@ nav a{color:var(--blue);text-decoration:none;font-weight:bold;font-size:14px}
 .hero{padding:58px 18px;text-align:center;background:linear-gradient(135deg,var(--blue),var(--teal));color:white}.hero h2{font-size:clamp(27px,5vw,40px);margin:0 0 12px}.hero p{max-width:720px;margin:0 auto 15px;font-size:17px}
 .btn{display:inline-block;background:var(--green);color:white;padding:12px 19px;border-radius:9px;text-decoration:none;font-weight:bold;margin:7px;border:0;cursor:pointer}.btn.secondary{background:#fff;color:var(--blue)}.btn.dark{background:var(--navy)}
 section{padding:38px 17px;max-width:1100px;margin:auto}h2.section-title{text-align:center;color:var(--blue);margin:0 0 22px;font-size:28px}.sub{text-align:center;color:var(--muted);margin:-12px auto 22px;max-width:700px}
-.services,.areas,.faq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}.service,.panel,.faq,.review-card{background:white;padding:20px;border-radius:14px;box-shadow:0 3px 12px #dce5ef}.service{text-align:center}.emoji{font-size:35px}.service h3{color:var(--blue);margin:7px 0}
+.services,.faq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}.service,.panel,.faq,.review-card{background:white;padding:20px;border-radius:14px;box-shadow:0 3px 12px #dce5ef}.service{text-align:left;padding:0;overflow:hidden}.service-photo{width:100%;height:165px;display:block;object-fit:cover;background:#dbeafe}.service-info{padding:15px 17px 18px}.service-info h3{color:var(--blue);margin:0 0 6px;font-size:19px}.service-info p{margin:0 0 12px;color:var(--muted);font-size:14px}.service-link{display:inline-block;background:#e8f6f7;color:#087b80;text-decoration:none;padding:7px 12px;border-radius:20px;font-weight:bold;font-size:12px}
 .booking{background:white;padding:22px;border-radius:14px;max-width:650px;margin:auto;box-shadow:0 3px 12px #dce5ef}input,select,textarea{width:100%;padding:13px;margin:7px 0;border:1px solid #cbd7e2;border-radius:8px;font-size:16px;background:#fff}textarea{min-height:82px;resize:vertical}button{font:inherit}.booking button,.admin button,.review-form button{width:100%;padding:14px;background:var(--green);color:white;border:0;border-radius:8px;font-weight:bold;cursor:pointer}
-.contact{text-align:center;background:#e7f3fc;padding:27px;border-radius:14px}.contact p{margin:7px}
+.contact{text-align:center;background:#e7f3fc;padding:27px;border-radius:14px}
 .map-wrap{overflow:hidden;border-radius:14px;box-shadow:0 3px 12px #dce5ef;background:white}.map-wrap iframe{width:100%;height:330px;border:0;display:block}
 .gallery-tools{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0}.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:13px}.photo-card{background:white;border-radius:12px;overflow:hidden;box-shadow:0 3px 10px #dce5ef}.photo-card img{width:100%;height:170px;object-fit:cover;display:block}.photo-card p{margin:8px 10px;font-size:13px}.photo-card button{margin:0 10px 10px;width:calc(100% - 20px);padding:8px;border:0;border-radius:7px;background:#b42318;color:white}
 .review-form{max-width:600px;margin:0 auto 20px;background:white;padding:18px;border-radius:12px}.stars{color:#e6a400;font-size:19px}.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}
 .faq details{padding:12px 0;border-bottom:1px solid #e5edf5}.faq details:last-child{border:0}.faq summary{font-weight:bold;color:var(--blue);cursor:pointer}
 .admin{background:#fff;border-radius:14px;padding:20px;box-shadow:0 3px 12px #dce5ef}.admin h3{color:var(--blue)}.admin-note{font-size:13px;color:var(--muted)}
+.area-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.area-card{position:relative;min-height:205px;border-radius:18px;overflow:hidden;background:#dbeafe;box-shadow:0 8px 22px rgba(7,59,102,.15);isolation:isolate;display:flex;align-items:flex-end;transition:transform .22s,box-shadow .22s}
+.area-card:hover{transform:translateY(-5px);box-shadow:0 14px 28px rgba(7,59,102,.22)}
+.area-card:before{content:"";position:absolute;inset:0;background-image:var(--area-photo);background-size:cover;background-position:center;z-index:-2;transition:transform .35s}
+.area-card:hover:before{transform:scale(1.06)}
+.area-card:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,23,43,.04) 10%,rgba(4,23,43,.82) 100%);z-index:-1}
+.area-content{padding:17px;color:white;width:100%}.area-tag{display:inline-block;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.5);padding:3px 9px;border-radius:30px;font-size:11px;font-weight:bold;letter-spacing:.4px;margin-bottom:7px}
+.area-content h3{font-size:20px;margin:0 0 8px;text-shadow:0 1px 5px #172b45}
+.area-book{display:inline-block;background:white;color:var(--navy);text-decoration:none;border-radius:30px;padding:8px 13px;font-size:12px;font-weight:bold}
+.area-intro{background:linear-gradient(110deg,#073b66,#0b9b9b);color:white;border-radius:18px;padding:23px;margin:0 0 22px;text-align:center}
+.area-intro strong{font-size:20px;display:block}.area-intro span{font-size:14px;color:#e4f7ff}
+.area-note{background:#e7f3fc;border-radius:12px;padding:13px;text-align:center;margin-top:18px;color:#31516d;font-size:13px}
 footer{background:var(--navy);color:white;text-align:center;padding:22px}footer p{margin:5px}
 .hidden{display:none!important}.small{font-size:13px;color:var(--muted)}
-@media(max-width:520px){nav{gap:11px}nav a{font-size:12px}.hero{padding:45px 15px}.btn{padding:11px 14px}}
+@media(max-width:520px){nav{gap:11px}nav a{font-size:12px}.hero{padding:45px 15px}.btn{padding:11px 14px}.area-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.area-card{min-height:180px;border-radius:14px}.area-content{padding:12px}.area-content h3{font-size:16px}.area-book{font-size:11px;padding:7px 10px}}
 </style>
 </head>
 <body>
 <header>
-<h1>🏠 APNA HOME CARE</h1>
-<p>Cleaning &amp; Maintenance Services</p>
-<p>Kota, Rajasthan</p>
-<span class="badge24">🟢 24×7 SERVICE AVAILABLE</span>
+<h1>🏠 APNA HOME CARE</h1><p>Cleaning &amp; Maintenance Services</p><p>Kota, Rajasthan</p>
+<span class="badge24">🟢 24×7 SERVICE ENQUIRY</span>
 </header>
 <nav>
 <a href="#services">Services</a><a href="#booking">Booking</a><a href="#gallery">Photos</a><a href="#reviews">Reviews</a><a href="#areas">Kota Areas</a><a href="#nearby-areas">Nearby</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
 </nav>
 <div class="hero">
-<h2>Your Home, Our Responsibility!</h2>
-<p>Cleaning, Painting, Electrician, Plumbing aur Home Maintenance ki services ek hi jagah.</p>
-<a class="btn" href="#booking">Book a Service</a>
-<a class="btn secondary" href="https://wa.me/919315741571">WhatsApp Now</a>
+<h2>Your Home, Our Responsibility!</h2><p>Cleaning, Painting, Electrician, Plumbing aur Home Maintenance ki services ek hi jagah.</p>
+<a class="btn" href="#booking">Book a Service</a><a class="btn secondary" href="https://wa.me/919315741571">WhatsApp Now</a>
 </div>
-
-<section id="services">
-<h2 class="section-title">Our Services</h2>
-<div class="services">
-<div class="service"><div class="emoji">🧹</div><h3>Home Cleaning</h3><p>Ghar aur office ki safai.</p></div>
-<div class="service"><div class="emoji">🎨</div><h3>Painting</h3><p>House painting aur wall painting.</p></div>
-<div class="service"><div class="emoji">⚡</div><h3>Electrician</h3><p>Electrical repair aur fitting.</p></div>
-<div class="service"><div class="emoji">🔧</div><h3>Plumbing</h3><p>Pipe, tap aur bathroom repair.</p></div>
-<div class="service"><div class="emoji">🛋️</div><h3>Sofa &amp; Carpet Cleaning</h3><p>Sofa aur carpet ki cleaning.</p></div>
-<div class="service"><div class="emoji">🏠</div><h3>Deep Cleaning</h3><p>Complete home deep cleaning.</p></div>
-<div class="service"><div class="emoji">🧰</div><h3>Home Maintenance</h3><p>Ghar ke maintenance ke kaam.</p></div>
-<div class="service"><div class="emoji">🏢</div><h3>Office Cleaning</h3><p>Office aur commercial space cleaning.</p></div>
-</div>
-</section>
-
-<section id="booking">
-<h2 class="section-title">Book Your Service</h2>
-<p class="sub">Form bhariye — booking details WhatsApp par bhej di jayengi.</p>
-<div class="booking">
-<form id="bookingForm">
-<input id="customer" placeholder="Your Name" required>
-<input id="mobile" type="tel" inputmode="tel" placeholder="Your Mobile Number" required>
+<section id="services"><h2 class="section-title">Our Services</h2><p class="sub">Professional home and maintenance services — choose what you need.</p><div class="services">
+<div class="service"><img class="service-photo" src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Home cleaning service" loading="lazy"><div class="service-info"><h3>🧹 Home Cleaning</h3><p>Ghar ki regular safai aur dust removal.</p><a class="service-link" href="#booking">BOOK THIS SERVICE ↗</a></div></div>
+<div class="service"><img class="service-photo" src="https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Wall painting service" loading="lazy"><div class="service-info"><h3>🎨 Painting</h3><p>House painting, wall painting aur touch-up.</p><a class="service-link" href="#booking">BOOK THIS SERVICE ↗</a></div></div>
+<div class="service"><img class="service-photo" src="https://images.unsplash.com/photo-1621905251918-48416bd8575a?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Electrician repairing electrical fitting" loading="lazy"><div class="service-info"><h3>⚡ Electrician</h3><p>Electrical repair, fitting aur maintenance.</p><a class="service-link" href="#booking">BOOK THIS SERVICE ↗</a></div></div>
+<div class="service"><img class="service-photo" src="https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Plumbing repair service" loading="lazy"><div class="service-info"><h3>🔧 Plumbing</h3><p>Pipe, tap, leakage aur bathroom repair.</p><a class="service-link" href="#booking">BOOK THIS SERVICE ↗</a></div></div>
+<div class="service"><img class="service-photo" src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Sofa and upholstery cleaning" loading="lazy"><div class="service-info"><h3>🛋️ Sofa &amp; Carpet Cleaning</h3><p>Sofa, carpet aur upholstery ki safai.</p><a class="service-link" href="#booking">BOOK THIS SERVICE ↗</a></div></div>
+<div class="service"><img class="service-photo" src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Clean bathroom after deep cleaning" loading="lazy"><div class="service-info"><h3>🏠 Deep Cleaning</h3><p>Kitchen, bathroom aur complete home deep cleaning.</p><a class="service-link" href="#booking">BOOK THIS SERVICE ↗</a></div></div>
+<div class="service"><img class="service-photo" src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Home repair and maintenance work" loading="lazy"><div class="service-info"><h3>🧰 Home Maintenance</h3><p>Ghar ke repair aur maintenance ke kaam.</p><a class="service-link" href="#booking">BOOK THIS SERVICE ↗</a></div></div>
+<div class="service"><img class="service-photo" src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Office cleaning and maintenance" loading="lazy"><div class="service-info"><h3>🏢 Office Cleaning</h3><p>Office aur commercial space cleaning.</p><a class="service-link" href="#booking">BOOK THIS SERVICE ↗</a></div></div>
+</div></section>
+<section id="booking"><h2 class="section-title">Book Your Service</h2><p class="sub">Form bhariye — booking details WhatsApp par bhej di jayengi.</p><div class="booking">
+<form id="bookingForm"><input id="customer" placeholder="Your Name" required><input id="mobile" type="tel" inputmode="tel" placeholder="Your Mobile Number" required>
 <select id="service" required><option value="">Select Service</option><option>Home Cleaning</option><option>Office Cleaning</option><option>Painting</option><option>Electrician</option><option>Plumbing</option><option>Sofa &amp; Carpet Cleaning</option><option>Deep Cleaning</option><option>Home Maintenance</option></select>
-<input id="date" type="date" required>
-<textarea id="address" placeholder="Your Full Address in Kota" required></textarea>
-<textarea id="details" placeholder="Work details (optional)"></textarea>
-<button type="submit">Send Booking on WhatsApp</button>
-</form>
-</div>
-</section>
-
-<section id="gallery">
-<h2 class="section-title">Our Work Gallery</h2>
-<p class="sub">Apne kaam ki photos yahan add karke customers ko dikha sakte ho.</p>
+<input id="date" type="date" required><textarea id="address" placeholder="Your Full Address in Kota" required></textarea><textarea id="details" placeholder="Work details (optional)"></textarea><button type="submit">Send Booking on WhatsApp</button></form></div></section>
+<section id="gallery"><h2 class="section-title">Our Work Gallery</h2><p class="sub">Apne kaam ki photos yahan add karke customers ko dikha sakte ho.</p>
 <div class="gallery-tools"><button class="btn dark" id="showAdmin">📷 Add / Manage Photos</button></div>
-<div class="admin hidden" id="adminPanel">
-<h3>Photo Manager</h3>
-<label for="photoInput"><b>Mobile Gallery se photos select karein</b></label>
-<input id="photoInput" type="file" accept="image/*" multiple>
-<input id="photoCaption" placeholder="Photo caption (e.g. Sofa cleaning - Kota)">
-<button id="savePhotos" type="button">Add Selected Photos</button>
-<p class="admin-note">Important: Is simple website version mein uploaded photos isi browser/device par save hoti hain. Sab visitors ko permanently dikhane ke liye photos ko website ke GitHub repository mein upload karke publish karna hoga. Website ka public upload system banane ke liye secure image-storage/backend connection zaroori hai.</p>
-</div>
-<div class="gallery" id="galleryGrid"><p class="small">Abhi gallery mein photos add nahi ki gayi hain.</p></div>
-</section>
-
-<section id="reviews">
-<h2 class="section-title">Customer Reviews</h2>
-<p class="sub">Customers apna feedback share kar sakte hain.</p>
-<div class="review-form">
-<form id="reviewForm">
-<input id="reviewName" placeholder="Your Name" required>
-<select id="rating" required><option value="">Select Rating</option><option value="5">★★★★★ - Excellent</option><option value="4">★★★★ - Very Good</option><option value="3">★★★ - Good</option><option value="2">★★ - Average</option><option value="1">★ - Poor</option></select>
-<textarea id="reviewText" placeholder="Write your review" required></textarea>
-<button type="submit">Submit Review</button>
-</form>
-<p class="small">Note: Reviews submitted here are saved in this browser only. For public customer reviews, use your Google Business Profile review link below.</p>
-<a class="btn dark" href="https://g.page/r/CYUrFyNktBEPEBI/review" target="_blank" rel="noopener">Write a Google Review</a>
-</div>
-<div class="reviews" id="reviewsGrid"></div>
-</section>
+<div class="admin hidden" id="adminPanel"><h3>Photo Manager</h3><label for="photoInput"><b>Mobile Gallery se photos select karein</b></label><input id="photoInput" type="file" accept="image/*" multiple><input id="photoCaption" placeholder="Photo caption (e.g. Sofa cleaning - Kota)"><button id="savePhotos" type="button">Add Selected Photos</button>
+<p class="admin-note">Uploaded photos is browser/device par save hoti hain. Sab visitors ko dikhane ke liye photo files ko GitHub repository mein upload karke publish karein. Public upload ke liye secure backend zaroori hai.</p></div>
+<div class="gallery" id="galleryGrid"><p class="small">Abhi gallery mein photos add nahi ki gayi hain.</p></div></section>
+<section id="reviews"><h2 class="section-title">Customer Reviews</h2><p class="sub">Customers apna feedback share kar sakte hain.</p>
+<div class="review-form"><form id="reviewForm"><input id="reviewName" placeholder="Your Name" required><select id="rating" required><option value="">Select Rating</option><option value="5">★★★★★ - Excellent</option><option value="4">★★★★ - Very Good</option><option value="3">★★★ - Good</option><option value="2">★★ - Average</option><option value="1">★ - Poor</option></select><textarea id="reviewText" placeholder="Write your review" required></textarea><button type="submit">Submit Review</button></form>
+<p class="small">Reviews submitted here are saved in this browser only. For public customer reviews, use your Google Business Profile link.</p><a class="btn dark" href="https://g.page/r/CYUrFyNktBEPEBI/review" target="_blank" rel="noopener">Write a Google Review</a></div><div class="reviews" id="reviewsGrid"></div></section>
 
 <section id="areas">
-<h2 class="section-title">Service Areas</h2>
-<p class="sub">Kota, Rajasthan aur aas-paas ke areas mein service ke liye contact karein.</p>
-<div class="areas">
-<div class="panel">📍 Dadabari</div><div class="panel">📍 Dadabari Extension</div>
-<div class="panel">📍 Vigyan Nagar</div><div class="panel">📍 Talwandi</div>
-<div class="panel">📍 Mahaveer Nagar</div><div class="panel">📍 Mahaveer Nagar Extension</div>
-<div class="panel">📍 Rangbari</div><div class="panel">📍 Swami Vivekananda Nagar</div>
-<div class="panel">📍 Gumanpura</div><div class="panel">📍 Nayapura</div>
-<div class="panel">📍 Rampura</div><div class="panel">📍 Kishorepura</div>
-<div class="panel">📍 Kotri</div><div class="panel">📍 Chhawani</div>
-<div class="panel">📍 Bhimganj Mandi</div><div class="panel">📍 Railway Station Area</div>
-<div class="panel">📍 Railway Colony</div><div class="panel">📍 Civil Lines</div>
-<div class="panel">📍 Jawahar Nagar</div><div class="panel">📍 Indra Vihar</div>
-<div class="panel">📍 Rajiv Gandhi Nagar</div><div class="panel">📍 Shrinath Puram</div>
-<div class="panel">📍 Anantpura</div><div class="panel">📍 Kunhadi</div>
-<div class="panel">📍 Borkhera</div><div class="panel">📍 Sakatpura</div>
-<div class="panel">📍 Thekra</div><div class="panel">📍 Raipura</div>
-<div class="panel">📍 Nanta</div><div class="panel">📍 Naya Gaon</div>
-<div class="panel">📍 Bajrang Nagar</div><div class="panel">📍 Shakti Nagar</div>
-<div class="panel">📍 Shivpura</div><div class="panel">📍 Shiv Nagar</div>
-<div class="panel">📍 Sanjay Gandhi Nagar</div><div class="panel">📍 Sanjay Nagar</div>
-<div class="panel">📍 Pratap Nagar</div><div class="panel">📍 Pratap Colony</div>
-<div class="panel">📍 Basant Vihar</div><div class="panel">📍 Chitresh Nagar</div>
-<div class="panel">📍 Dhanmandi</div><div class="panel">📍 Mokhapara</div>
-<div class="panel">📍 Kathunipol</div><div class="panel">📍 Ladpura</div>
-<div class="panel">📍 Dadwara</div><div class="panel">📍 Ganeshpura</div>
-<div class="panel">📍 Kherli Purohit</div><div class="panel">📍 Khand Gaori</div>
-<div class="panel">📍 Dostpura</div><div class="panel">📍 Balakund</div>
-<div class="panel">📍 Sheopura</div><div class="panel">📍 Keshopura</div>
-<div class="panel">📍 Anandpura</div><div class="panel">📍 Sogaria</div>
-<div class="panel">📍 Rang Talab</div><div class="panel">📍 Arjunpura</div>
-<div class="panel">📍 Gordhanpura</div><div class="panel">📍 Kotri Gordhanpura</div>
-<div class="panel">📍 Indraprastha Industrial Area</div><div class="panel">📍 Kota Industrial Area</div>
-<div class="panel">📍 Instrumentation Limited Colony</div><div class="panel">📍 Army Area</div>
-<div class="panel">📍 Police Lines</div><div class="panel">📍 Baran Road</div>
-<div class="panel">📍 Jhalawar Road</div><div class="panel">📍 Bundi Road</div>
-<div class="panel">📍 Rawatbhata Road</div><div class="panel">📍 Station Road</div>
-<div class="panel">📍 Transport Nagar</div><div class="panel">📍 Shrinath Vihar</div>
-</div>
-<p class="small" style="text-align:center;margin-top:14px">Service availability address aur team schedule ke hisaab se confirm hogi. Kota ke aas-paas ke outer areas ke liye WhatsApp par poochhein.</p>
-<div class="map-wrap" style="margin-top:18px"><iframe title="APNA HOME CARE service area map" loading="lazy" src="https://www.google.com/maps?q=Kota%2C%20Rajasthan%2C%20India&output=embed"></iframe></div>
+<h2 class="section-title">Kota Service Areas</h2>
+<p class="sub">Kota ke alag-alag areas mein APNA HOME CARE ki service ke liye booking karein.</p>
+<div class="area-intro"><strong>📍 Serving Kota, Rajasthan</strong><span>Apna area select karein aur seedha WhatsApp par service enquiry bhejein</span></div>
+<div class="area-grid" id="kotaAreaGrid"></div>
+<div class="area-note">Service availability exact address, work type aur team schedule ke hisaab se confirm hogi.</div>
+<div class="map-wrap" style="margin-top:20px"><iframe title="APNA HOME CARE service area map" loading="lazy" src="https://www.google.com/maps?q=Kota%2C%20Rajasthan%2C%20India&output=embed"></iframe></div>
 </section>
+<section id="nearby-areas"><h2 class="section-title">Nearby Towns – Service on Request</h2><p class="sub">Kota ke aas-paas ke towns mein service location aur team availability confirm hone par.</p>
+<div class="area-grid" id="nearbyAreaGrid"></div><div class="area-note">Nearby town booking se pehle WhatsApp par apni location aur kaam ki details bhejein.</div></section>
 
-<section id="nearby-areas">
-<h2 class="section-title">Nearby Areas – Service on Request</h2>
-<p class="sub">Kota ke bahar aur aas-paas ke in towns mein service address, team availability aur schedule confirm hone ke baad di ja sakti hai.</p>
-<div class="areas">
-<div class="panel">📍 Kaithoon</div>
-<div class="panel">📍 Sultanpur</div>
-<div class="panel">📍 Itawa</div>
-<div class="panel">📍 Sangod</div>
-<div class="panel">📍 Ramganj Mandi</div>
-</div>
-<p class="small" style="text-align:center;margin-top:14px">Nearby area booking ke liye pehle WhatsApp par location aur kaam ki details bhejein.</p>
-</section>
-
-<section id="faq">
-<h2 class="section-title">Frequently Asked Questions</h2>
-<div class="faq-grid">
-<div class="faq">
+<section id="faq"><h2 class="section-title">Frequently Asked Questions</h2><div class="faq-grid"><div class="faq">
 <details><summary>How can I book a service?</summary><p>Booking form bhariye aur WhatsApp par details send karein.</p></details>
-<details><summary>Which areas do you serve?</summary><p>We serve Kota, Rajasthan. Apne area ki availability confirm karne ke liye call karein.</p></details>
+<details><summary>Which areas do you serve?</summary><p>We serve Kota, Rajasthan. Apne area ki availability confirm karne ke liye contact karein.</p></details>
 <details><summary>Are services available 24×7?</summary><p>Contact karke service timing aur availability confirm karein. Emergency requests ke liye WhatsApp karein.</p></details>
 <details><summary>How can I get a service estimate?</summary><p>Kaam ki details aur photos WhatsApp par bhejein. Team aapse baat karke estimate share karegi.</p></details>
-</div>
-</div>
-</section>
-
-<section id="contact">
-<div class="contact">
-<h2 class="section-title">Contact Us</h2>
-<h3>Owner: Harshit Sharma</h3>
-<p>Kota, Rajasthan, India</p>
-<p>📞 9315741571</p><p>📞 6375350479</p>
-<a class="btn" href="https://wa.me/919315741571">WhatsApp 1</a>
-<a class="btn" href="https://wa.me/916375350479">WhatsApp 2</a>
-</div>
-</section>
+</div></div></section>
+<section id="contact"><div class="contact"><h2 class="section-title">Contact Us</h2><h3>Owner: Harshit Sharma</h3><p>Kota, Rajasthan, India</p><p>📞 9315741571</p><p>📞 6375350479</p>
+<a class="btn" href="https://wa.me/919315741571">WhatsApp 1</a><a class="btn" href="https://wa.me/916375350479">WhatsApp 2</a></div></section>
 <footer><p>© 2026 APNA HOME CARE</p><p>Cleaning &amp; Maintenance Services | Kota</p><p>24×7 Service Enquiry</p></footer>
-
 <script>
 const $ = id => document.getElementById(id);
-$('bookingForm').addEventListener('submit', function(e){
- e.preventDefault();
- const fields = ['customer','mobile','service','date','address','details'];
- const labels = ['Name','Mobile','Service','Preferred Date','Address','Details'];
- let msg = 'APNA HOME CARE - New Booking\n';
- fields.forEach((id,i)=>{msg += labels[i]+': '+$(id).value+'\n';});
- window.open('https://wa.me/919315741571?text='+encodeURIComponent(msg),'_blank');
-});
-$('date').min = new Date().toISOString().split('T')[0];
-
+$('bookingForm').addEventListener('submit',function(e){e.preventDefault();const fields=['customer','mobile','service','date','address','details'];const labels=['Name','Mobile','Service','Preferred Date','Address','Details'];let msg='APNA HOME CARE - New Booking\\n';fields.forEach((id,i)=>{msg+=labels[i]+': '+$(id).value+'\\n';});window.open('https://wa.me/919315741571?text='+encodeURIComponent(msg),'_blank');});
+$('date').min=new Date().toISOString().split('T')[0];
 $('showAdmin').addEventListener('click',()=> $('adminPanel').classList.toggle('hidden'));
 function getPhotos(){try{return JSON.parse(localStorage.getItem('ahc_photos')||'[]')}catch(e){return []}}
-function renderPhotos(){
- const grid=$('galleryGrid'), photos=getPhotos(); grid.innerHTML='';
- if(!photos.length){grid.innerHTML='<p class="small">Abhi gallery mein photos add nahi ki gayi hain.</p>';return;}
- photos.forEach((p,i)=>{
-  const card=document.createElement('div');card.className='photo-card';
-  const img=document.createElement('img');img.src=p.data;img.alt=p.caption||'APNA HOME CARE work photo';
-  const cap=document.createElement('p');cap.textContent=p.caption||'APNA HOME CARE work';
-  const del=document.createElement('button');del.textContent='Delete';del.addEventListener('click',()=>{const all=getPhotos();all.splice(i,1);localStorage.setItem('ahc_photos',JSON.stringify(all));renderPhotos();});
-  card.append(img,cap,del);grid.append(card);
- });
-}
-$('savePhotos').addEventListener('click',()=>{
- const files=Array.from($('photoInput').files||[]);
- if(!files.length){alert('Pehle mobile gallery se photo select karein.');return;}
- const current=getPhotos();let done=0;const caption=$('photoCaption').value.trim();
- files.forEach(file=>{
-  if(!file.type.startsWith('image/')){done++;return;}
-  if(file.size>2*1024*1024){alert(file.name+' 2 MB se badi hai. Chhoti photo select karein.');done++;return;}
-  const reader=new FileReader();reader.onload=()=>{current.push({data:reader.result,caption:caption||file.name});done++;if(done===files.length){try{localStorage.setItem('ahc_photos',JSON.stringify(current));renderPhotos();$('photoInput').value='';$('photoCaption').value='';alert('Photos is device ke browser mein add ho gayi hain. Public website par dikhane ke liye GitHub par bhi upload karna hoga.');}catch(e){alert('Browser storage full ho sakti hai. Kam ya chhoti photos try karein.');}}};reader.readAsDataURL(file);
- });
-});
+function renderPhotos(){const grid=$('galleryGrid'),photos=getPhotos();grid.innerHTML='';if(!photos.length){grid.innerHTML='<p class="small">Abhi gallery mein photos add nahi ki gayi hain.</p>';return;}photos.forEach((p,i)=>{const card=document.createElement('div');card.className='photo-card';const img=document.createElement('img');img.src=p.data;img.alt=p.caption||'APNA HOME CARE work photo';const cap=document.createElement('p');cap.textContent=p.caption||'APNA HOME CARE work';const del=document.createElement('button');del.textContent='Delete';del.addEventListener('click',()=>{const all=getPhotos();all.splice(i,1);localStorage.setItem('ahc_photos',JSON.stringify(all));renderPhotos();});card.append(img,cap,del);grid.append(card);});}
+$('savePhotos').addEventListener('click',()=>{const files=Array.from($('photoInput').files||[]);if(!files.length){alert('Pehle mobile gallery se photo select karein.');return;}const current=getPhotos();let done=0;const caption=$('photoCaption').value.trim();files.forEach(file=>{if(!file.type.startsWith('image/')){done++;return;}if(file.size>2*1024*1024){alert(file.name+' 2 MB se badi hai. Chhoti photo select karein.');done++;return;}const reader=new FileReader();reader.onload=()=>{current.push({data:reader.result,caption:caption||file.name});done++;if(done===files.length){try{localStorage.setItem('ahc_photos',JSON.stringify(current));renderPhotos();$('photoInput').value='';$('photoCaption').value='';alert('Photos is device ke browser mein add ho gayi hain. Public website par dikhane ke liye GitHub par bhi upload karna hoga.');}catch(e){alert('Browser storage full ho sakti hai. Kam ya chhoti photos try karein.');}}};reader.readAsDataURL(file);});});
 function getReviews(){try{return JSON.parse(localStorage.getItem('ahc_reviews')||'[]')}catch(e){return []}}
-function renderReviews(){
- const grid=$('reviewsGrid');grid.innerHTML='';
- getReviews().slice().reverse().forEach(r=>{
-  const card=document.createElement('div');card.className='review-card';
-  const name=document.createElement('b');name.textContent=r.name;
-  const stars=document.createElement('div');stars.className='stars';stars.textContent='★'.repeat(r.rating)+'☆'.repeat(5-r.rating);
-  const body=document.createElement('p');body.textContent=r.text;
-  card.append(name,stars,body);grid.append(card);
- });
-}
-$('reviewForm').addEventListener('submit',e=>{
- e.preventDefault();const reviews=getReviews();
- reviews.push({name:$('reviewName').value.trim(),rating:Number($('rating').value),text:$('reviewText').value.trim()});
- localStorage.setItem('ahc_reviews',JSON.stringify(reviews));$('reviewForm').reset();renderReviews();alert('Thank you! Review is saved on this device. Google review link se public review bhi de sakte hain.');
-});
+function renderReviews(){const grid=$('reviewsGrid');grid.innerHTML='';getReviews().slice().reverse().forEach(r=>{const card=document.createElement('div');card.className='review-card';const name=document.createElement('b');name.textContent=r.name;const stars=document.createElement('div');stars.className='stars';stars.textContent='★'.repeat(r.rating)+'☆'.repeat(5-r.rating);const body=document.createElement('p');body.textContent=r.text;card.append(name,stars,body);grid.append(card);});}
+$('reviewForm').addEventListener('submit',e=>{e.preventDefault();const reviews=getReviews();reviews.push({name:$('reviewName').value.trim(),rating:Number($('rating').value),text:$('reviewText').value.trim()});localStorage.setItem('ahc_reviews',JSON.stringify(reviews));$('reviewForm').reset();renderReviews();alert('Thank you! Review is saved on this device. Google review link se public review bhi de sakte hain.');});
+
+const areaPhotos=[
+'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80',
+'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80',
+'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=80',
+'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=80',
+'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80',
+'https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=900&q=80',
+'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=80',
+'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=80'
+];
+const kotaAreas=['Dadabari','Dadabari Extension','Vigyan Nagar','Talwandi','Mahaveer Nagar','Mahaveer Nagar Extension','Rangbari','Swami Vivekananda Nagar','Gumanpura','Nayapura','Rampura','Kishorepura','Kotri','Chhawani','Bhimganj Mandi','Railway Station Area','Railway Colony','Civil Lines','Jawahar Nagar','Indra Vihar','Rajiv Gandhi Nagar','Shrinath Puram','Anantpura','Kunhadi','Borkhera','Sakatpura','Thekra','Raipura','Nanta','Naya Gaon','Bajrang Nagar','Shakti Nagar','Shivpura','Shiv Nagar','Sanjay Gandhi Nagar','Sanjay Nagar','Pratap Nagar','Pratap Colony','Basant Vihar','Chitresh Nagar','Dhanmandi','Mokhapara','Kathunipol','Ladpura','Dadwara','Ganeshpura','Kherli Purohit','Khand Gaori','Dostpura','Balakund','Sheopura','Keshopura','Anandpura','Sogaria','Rang Talab','Arjunpura','Gordhanpura','Kotri Gordhanpura','Indraprastha Industrial Area','Kota Industrial Area','Instrumentation Limited Colony','Army Area','Police Lines','Baran Road','Jhalawar Road','Bundi Road','Rawatbhata Road','Station Road','Transport Nagar','Shrinath Vihar'];
+const nearbyAreas=['Kaithoon','Sultanpur','Itawa','Sangod','Ramganj Mandi'];
+function makeAreaCards(list,target,isNearby=false){const grid=$(target);list.forEach((name,i)=>{const card=document.createElement('article');card.className='area-card';card.style.setProperty('--area-photo',`url("${areaPhotos[i%areaPhotos.length]}")`);const content=document.createElement('div');content.className='area-content';const tag=document.createElement('span');tag.className='area-tag';tag.textContent=isNearby?'SERVICE ON REQUEST':'KOTA SERVICE AREA';const title=document.createElement('h3');title.textContent=name;const link=document.createElement('a');link.className='area-book';link.href='https://wa.me/919315741571?text='+encodeURIComponent('Hello APNA HOME CARE, mujhe '+name+' mein service chahiye. Please details batayein.');link.target='_blank';link.rel='noopener';link.textContent='BOOK SERVICE ↗';content.append(tag,title,link);card.append(content);grid.append(card);});}
+makeAreaCards(kotaAreas,'kotaAreaGrid');makeAreaCards(nearbyAreas,'nearbyAreaGrid',true);
 renderPhotos();renderReviews();
 </script>
 </body>
