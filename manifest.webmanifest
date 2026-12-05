@@ -1,0 +1,19 @@
+{
+  "id": "/apna-home-care/",
+  "name": "APNA HOME CARE | Kota",
+  "short_name": "APNA HOME CARE",
+  "description": "Cleaning and home maintenance service enquiries in Kota, Rajasthan.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f8fa",
+  "theme_color": "#071b32",
+  "icons": [
+    {
+      "src": "./apna-home-care-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
